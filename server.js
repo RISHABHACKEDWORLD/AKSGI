@@ -12,9 +12,14 @@ app.use(express.static('aksgi'));
 
 app.get('/nav-items', (req, res) => {
   res.json([
-    { name: "Founder's Note", href: "#founder-note" },
-    { name: "Campuses", href: "#campuses" },
-    { name: "Contact Us", href: "#contact-us" }
+    { name: "Home", href: "/index.html" },
+    { name: "About", href: "/about.html" },
+    { name: "Admissions", href: "/apply.html" },
+    { name: "Academics", href: "/programs.html" },
+    { name: "Research", href: "/science.html" },
+    { name: "Student Life", href: "/galleries.html" },
+    { name: "Careers", href: "/careers.html" },
+    { name: "Apply", href: "/apply.html" }
   ]);
 });
 
