@@ -3,10 +3,11 @@ fetch('/nav-items')
   .then(res => res.json())
   .then(items => {
     const navContainer = document.querySelector('nav.nav-links');
-    // build link markup, marking Apply specially as CTA
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const activePath = currentPage === '' ? 'index.html' : currentPage;
     const links = items.map(item => {
-      if (/apply/i.test(item.name)) return `<a href="${item.href}" class="nav-cta">${item.name}</a>`;
-      return `<a href="${item.href}">${item.name}</a>`;
+      const classes = [/apply/i.test(item.name) ? 'nav-cta' : '', item.href === activePath ? 'active' : ''].filter(Boolean).join(' ');
+      return `<a href="${item.href}"${classes ? ` class="${classes}"` : ''}>${item.name}</a>`;
     }).join('');
 
     if (navContainer) {
