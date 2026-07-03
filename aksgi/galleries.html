@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galleries — AK Shukla Global Institutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-row">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" alt="AK Shukla Global Institutions logo" class="brand-logo">
+      <span>AK Shukla Global<small>Institutions</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="vision.html">Vision</a>
+      <a href="programs.html">Programs</a>
+      <a href="science.html">Science</a>
+      <a href="galleries.html">Galleries</a>
+      <a href="careers.html">Careers</a>
+      <a href="apply.html" class="nav-cta">Apply Now</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  </div>
+  <div class="ribbon"></div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <div class="breadcrumb">Galleries</div>
+    <h1 class="page-title">Campus, in moments.</h1>
+    <p class="page-lede">A look at the spaces, events, and people that make up daily life at AK Shukla Global Institutions.</p>
+  </div>
+</div>
+
+<section style="padding-bottom:24px;">
+  <div class="wrap">
+    <div class="filter-row">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="campus">Campus</button>
+      <button class="filter-pill" data-filter="events">Events</button>
+      <button class="filter-pill" data-filter="academics">Academics</button>
+      <button class="filter-pill" data-filter="sports">Sports &amp; Recreation</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-item bg-campus" data-cat="campus"><span class="gallery-caption">The Main Quadrangle</span></div>
+      <div class="gallery-item" data-cat="campus"><span class="gallery-caption">The Central Library</span></div>
+      <div class="gallery-item" data-cat="events"><span class="gallery-caption">Convocation, 2025</span></div>
+      <div class="gallery-item" data-cat="academics"><span class="gallery-caption">Seminar, School of Arts</span></div>
+      <div class="gallery-item" data-cat="events"><span class="gallery-caption">Founders' Day Address</span></div>
+      <div class="gallery-item" data-cat="sports"><span class="gallery-caption">Inter-School Athletics Meet</span></div>
+      <div class="gallery-item" data-cat="academics"><span class="gallery-caption">Practice Teaching Session, B.Ed.</span></div>
+      <div class="gallery-item" data-cat="campus"><span class="gallery-caption">Residential Halls at Dusk</span></div>
+      <div class="gallery-item" data-cat="sports"><span class="gallery-caption">Annual Sports Week</span></div>
+      <div class="gallery-item" data-cat="events"><span class="gallery-caption">Cultural Fest, Confluence</span></div>
+      <div class="gallery-item" data-cat="academics"><span class="gallery-caption">M.A. Thesis Defense</span></div>
+      <div class="gallery-item" data-cat="campus"><span class="gallery-caption">The Amphitheatre</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">AK Shukla Global Institutions</div>
+        <p class="footer-desc">A multidisciplinary university built for students and scholars who think across boundaries, not within them.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="about.html">About Us</a>
+        <a href="vision.html">Vision</a>
+        <a href="programs.html">Programs</a>
+        <a href="science.html">Science</a>
+        <a href="galleries.html">Galleries</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="careers.html">Careers</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="#">Contact</a>
+        <a href="#">Visit Campus</a>
+      </div>
+      <div class="footer-col">
+        <h4>Campus</h4>
+        <a href="#">Sector 12, Knowledge City</a>
+        <a href="#">Lucknow, Uttar Pradesh</a>
+        <a href="#">admissions@aksgi.edu.in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AK Shukla Global Institutions. All rights reserved.</span>
+      <span class="visitor-count">Visitors: <strong data-visitor-count>—</strong></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      const filter = pill.dataset.filter;
+      document.querySelectorAll(".gallery-item").forEach((item) => {
+        const show = filter === "all" || item.dataset.cat === filter;
+        item.style.display = show ? "" : "none";
+      });
+    });
+  });
+</script>
+</body>
+</html>

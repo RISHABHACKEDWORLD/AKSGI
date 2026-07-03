@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply Now — AK Shukla Global Institutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .apply-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .step-indicator {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+  }
+  .step-dot {
+    flex: 1;
+    text-align: center;
+    padding-bottom: 14px;
+    border-bottom: 3px solid rgba(27,42,74,0.12);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--sage);
+    transition: all 0.25s;
+  }
+  .step-dot.active {
+    border-bottom-color: var(--gold);
+    color: var(--ink);
+  }
+  .step-dot.done {
+    border-bottom-color: var(--gold);
+    color: var(--gold);
+  }
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 36px;
+  }
+  .program-option {
+    border: 1.5px solid rgba(27,42,74,0.15);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .program-option:hover { border-color: var(--gold); }
+  .program-option.selected {
+    border-color: var(--gold);
+    background: rgba(184,146,74,0.06);
+  }
+  .program-option-name { font-weight: 600; color: var(--ink); font-size: 15.5px; }
+  .program-option-meta { font-size: 13px; color: var(--sage); margin-top: 4px; }
+  .program-option-fee { font-family: var(--font-display); color: var(--gold); font-weight: 600; font-size: 16px; }
+  .pay-method {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .pay-method-btn {
+    flex: 1;
+    padding: 16px;
+    border: 1.5px solid rgba(27,42,74,0.15);
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .pay-method-btn.selected {
+    border-color: var(--gold);
+    background: rgba(184,146,74,0.06);
+    color: var(--ink);
+  }
+  .success-panel {
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .success-check {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: white;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-row">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.png" alt="AK Shukla Global Institutions logo" class="brand-logo">
+      <span>AK Shukla Global<small>Institutions</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="vision.html">Vision</a>
+      <a href="programs.html">Programs</a>
+      <a href="science.html">Science</a>
+      <a href="galleries.html">Galleries</a>
+      <a href="careers.html">Careers</a>
+      <a href="apply.html" class="nav-cta active">Apply Now</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  </div>
+  <div class="ribbon"></div>
+</header>
+
+<div class="page-header">
+  <div class="wrap">
+    <div class="breadcrumb">Admissions</div>
+    <h1 class="page-title">Apply for 2027 Admission</h1>
+    <p class="page-lede">Three steps: choose your program, tell us about yourself, and pay the application fee. It takes about ten minutes.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+
+    <div class="step-indicator">
+      <div class="step-dot active" data-step="1">1. Program</div>
+      <div class="step-dot" data-step="2">2. Your Details</div>
+      <div class="step-dot" data-step="3">3. Payment</div>
+      <div class="step-dot" data-step="4">4. Confirmation</div>
+    </div>
+
+    <div class="apply-layout">
+      <div class="form-panel">
+
+        <!-- STEP 1: PROGRAM -->
+        <div class="form-step active" data-step="1">
+          <h2 class="section-title" style="font-size:24px; margin-bottom:24px;">Choose your program</h2>
+
+          <div class="program-option" data-program="School of Arts — B.A." data-fee="2500">
+            <div>
+              <div class="program-option-name">School of Arts — B.A. (Honours)</div>
+              <div class="program-option-meta">Literature, History, Philosophy, Political Science · 3 Years</div>
+            </div>
+            <div class="program-option-fee">₹2,500</div>
+          </div>
+          <div class="program-option" data-program="School of Arts — M.A." data-fee="2800">
+            <div>
+              <div class="program-option-name">School of Arts — M.A.</div>
+              <div class="program-option-meta">Research-track Master's · 2 Years</div>
+            </div>
+            <div class="program-option-fee">₹2,800</div>
+          </div>
+          <div class="program-option" data-program="School of Education — B.Ed." data-fee="2600">
+            <div>
+              <div class="program-option-name">School of Education — B.Ed.</div>
+              <div class="program-option-meta">Bachelor of Education · 2 Years</div>
+            </div>
+            <div class="program-option-fee">₹2,600</div>
+          </div>
+          <div class="program-option" data-program="School of Education — BTC" data-fee="2600">
+            <div>
+              <div class="program-option-name">School of Education — BTC</div>
+              <div class="program-option-meta">Basic Teacher's Certificate · 2 Years</div>
+            </div>
+            <div class="program-option-fee">₹2,600</div>
+          </div>
+          <div class="program-option" data-program="School of Science — B.Sc." data-fee="2700">
+            <div>
+              <div class="program-option-name">School of Science — B.Sc.</div>
+              <div class="program-option-meta">Physics, Chemistry, Mathematics · 3 Years</div>
+            </div>
+            <div class="program-option-fee">₹2,700</div>
+          </div>
+          <div class="program-option" data-program="School of Science — M.Sc." data-fee="2900">
+            <div>
+              <div class="program-option-name">School of Science — M.Sc.</div>
+              <div class="program-option-meta">Advanced Science Coursework & Research · 2 Years</div>
+            </div>
+            <div class="program-option-fee">₹2,900</div>
+          </div>
+
+          <div class="step-nav">
+            <span></span>
+            <button class="btn btn-primary" id="to-step-2" disabled>Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: DETAILS -->
+        <div class="form-step" data-step="2">
+          <h2 class="section-title" style="font-size:24px; margin-bottom:24px;">Your details</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">Full Name</label>
+              <input type="text" id="fname" placeholder="As per official ID">
+            </div>
+            <div class="field">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91 00000 00000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="school">Current / Last School or College</label>
+            <input type="text" id="school" placeholder="Institution name">
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="City">
+            </div>
+            <div class="field">
+              <label for="state">State</label>
+              <input type="text" id="state" placeholder="State">
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-ghost" data-back="1">← Back</button>
+            <button class="btn btn-primary" id="to-step-3">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: PAYMENT -->
+        <div class="form-step" data-step="3">
+          <h2 class="section-title" style="font-size:24px; margin-bottom:24px;">Application fee payment</h2>
+          <div class="pay-method">
+            <div class="pay-method-btn selected" data-method="UPI">UPI</div>
+            <div class="pay-method-btn" data-method="Card">Credit / Debit Card</div>
+            <div class="pay-method-btn" data-method="NetBanking">Net Banking</div>
+          </div>
+
+          <div id="pay-fields-upi">
+            <div class="field">
+              <label for="upi">UPI ID</label>
+              <input type="text" id="upi" placeholder="yourname@bank">
+            </div>
+          </div>
+
+          <div id="pay-fields-card" style="display:none;">
+            <div class="field">
+              <label for="cardnum">Card Number</label>
+              <input type="text" id="cardnum" placeholder="0000 0000 0000 0000">
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="expiry">Expiry</label>
+                <input type="text" id="expiry" placeholder="MM/YY">
+              </div>
+              <div class="field">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="•••">
+              </div>
+            </div>
+          </div>
+
+          <div id="pay-fields-netbanking" style="display:none;">
+            <div class="field">
+              <label for="bank">Select Bank</label>
+              <select id="bank">
+                <option>State Bank of India</option>
+                <option>HDFC Bank</option>
+                <option>ICICI Bank</option>
+                <option>Axis Bank</option>
+                <option>Punjab National Bank</option>
+              </select>
+            </div>
+          </div>
+
+          <p style="font-size:13px; color:var(--sage); margin-top:8px;">This is a demo portal — no real payment will be processed.</p>
+
+          <div class="step-nav">
+            <button class="btn btn-ghost" data-back="2">← Back</button>
+            <button class="btn btn-gold" id="to-step-4">Pay &amp; Submit Application</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: CONFIRMATION -->
+        <div class="form-step" data-step="4">
+          <div class="success-panel">
+            <div class="success-check">✓</div>
+            <h2 class="section-title" style="font-size:26px;">Application submitted</h2>
+            <p class="section-lede" style="margin:0 auto 8px;">Your application reference number is</p>
+            <p style="font-family:var(--font-display); font-size:24px; color:var(--gold); font-weight:600;" id="ref-number">AKSGI-2027-000000</p>
+            <p class="section-lede" style="max-width:420px; margin:16px auto 0;">A confirmation has been sent to your email. Our admissions team will reach out within 5 business days regarding next steps.</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top:28px;">Return to Homepage</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SUMMARY PANEL -->
+      <div class="summary-panel">
+        <h3 style="font-family:var(--font-display); font-size:19px; margin:0 0 24px; font-weight:600;">Application Summary</h3>
+        <div class="summary-row">
+          <span>Program</span>
+          <span id="sum-program">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Applicant</span>
+          <span id="sum-name">—</span>
+        </div>
+        <div class="summary-row">
+          <span>Application Fee</span>
+          <span id="sum-fee">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Processing Fee</span>
+          <span id="sum-processing">₹0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Due</span>
+          <span id="sum-total">₹0</span>
+        </div>
+        <p style="font-size:13px; color:rgba(247,244,236,0.55); margin-top:24px;">Fees are non-refundable once paid. All amounts in INR.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">AK Shukla Global Institutions</div>
+        <p class="footer-desc">A multidisciplinary university built for students and scholars who think across boundaries, not within them.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="about.html">About Us</a>
+        <a href="vision.html">Vision</a>
+        <a href="programs.html">Programs</a>
+        <a href="science.html">Science</a>
+        <a href="galleries.html">Galleries</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="careers.html">Careers</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="#">Contact</a>
+        <a href="#">Visit Campus</a>
+      </div>
+      <div class="footer-col">
+        <h4>Campus</h4>
+        <a href="#">Sector 12, Knowledge City</a>
+        <a href="#">Lucknow, Uttar Pradesh</a>
+        <a href="#">admissions@aksgi.edu.in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AK Shukla Global Institutions. All rights reserved.</span>
+      <span class="visitor-count">Visitors: <strong data-visitor-count>—</strong></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  let selectedProgram = null;
+  let selectedFee = 0;
+  const PROCESSING_FEE = 150;
+
+  // Step navigation
+  function goToStep(step) {
+    document.querySelectorAll(".form-step").forEach((s) => {
+      s.classList.toggle("active", s.dataset.step === String(step));
+    });
+    document.querySelectorAll(".step-dot").forEach((d) => {
+      const dStep = parseInt(d.dataset.step, 10);
+      d.classList.toggle("active", dStep === step);
+      d.classList.toggle("done", dStep < step);
+    });
+    window.scrollTo({ top: document.querySelector(".step-indicator").offsetTop - 120, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".program-option").forEach((opt) => {
+    opt.addEventListener("click", () => {
+      document.querySelectorAll(".program-option").forEach((o) => o.classList.remove("selected"));
+      opt.classList.add("selected");
+      selectedProgram = opt.dataset.program;
+      selectedFee = parseInt(opt.dataset.fee, 10);
+      document.getElementById("to-step-2").disabled = false;
+      updateSummary();
+    });
+  });
+
+  document.getElementById("to-step-2").addEventListener("click", () => goToStep(2));
+  document.getElementById("to-step-3").addEventListener("click", () => {
+    const name = document.getElementById("fname").value || "—";
+    document.getElementById("sum-name").textContent = name;
+    goToStep(3);
+  });
+  document.getElementById("to-step-4").addEventListener("click", () => {
+    const ref = "AKSGI-2027-" + Math.floor(100000 + Math.random() * 899999);
+    document.getElementById("ref-number").textContent = ref;
+    goToStep(4);
+  });
+
+  document.querySelectorAll("[data-back]").forEach((btn) => {
+    btn.addEventListener("click", () => goToStep(parseInt(btn.dataset.back, 10)));
+  });
+
+  document.querySelectorAll(".pay-method-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pay-method-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      ["upi", "card", "netbanking"].forEach((m) => {
+        document.getElementById("pay-fields-" + m).style.display = "none";
+      });
+      const map = { UPI: "upi", Card: "card", NetBanking: "netbanking" };
+      document.getElementById("pay-fields-" + map[btn.dataset.method]).style.display = "block";
+    });
+  });
+
+  function updateSummary() {
+    document.getElementById("sum-program").textContent = selectedProgram || "—";
+    document.getElementById("sum-fee").textContent = "₹" + selectedFee.toLocaleString("en-IN");
+    document.getElementById("sum-processing").textContent = "₹" + PROCESSING_FEE;
+    document.getElementById("sum-total").textContent = "₹" + (selectedFee + PROCESSING_FEE).toLocaleString("en-IN");
+  }
+</script>
+</body>
+</html>
