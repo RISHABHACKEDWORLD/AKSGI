@@ -214,15 +214,16 @@
       </iframe>
     </div>
 
-    <form style="max-width:600px; margin:auto; text-align:left;">
+    <form id="contact-form" style="max-width:600px; margin:auto; text-align:left;">
+      <div id="contact-status" aria-live="polite" style="margin-bottom:12px; font-weight:600;"></div>
       <label for="name">Name</label><br>
-      <input type="text" id="name" name="name" style="width:100%; padding:10px; margin-bottom:15px;"><br>
+      <input type="text" id="name" name="name" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
 
       <label for="email">Email</label><br>
-      <input type="email" id="email" name="email" style="width:100%; padding:10px; margin-bottom:15px;"><br>
+      <input type="email" id="email" name="email" required style="width:100%; padding:10px; margin-bottom:15px;"><br>
 
       <label for="message">Message</label><br>
-      <textarea id="message" name="message" rows="5" style="width:100%; padding:10px; margin-bottom:15px;"></textarea><br>
+      <textarea id="message" name="message" rows="5" required style="width:100%; padding:10px; margin-bottom:15px;"></textarea><br>
 
       <button type="submit" style="background-color:#003366; color:#fff; padding:12px 25px; border:none; cursor:pointer;">
         Send Message
@@ -268,6 +269,7 @@
 </section>
 
 <script src="js/nav-fetch.js"></script>
+<script src="js/contact.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
